@@ -499,6 +499,10 @@ if(PROBA&&Q.get('hora')){
 const agora=()=>Date.now()+OFFSET;
 const aberto=()=> (PROBA&&!Q.get('hora')) || agora()>=MEDIANOITE;
 
+/* brinde: ensaio (calquera día) → vella (31 dec dende as 23:00) → nova (dende as 00:00) */
+const VELLA=MEDIANOITE-3600e3;
+const fase=()=>aberto()?'nova':agora()>=VELLA?'vella':'ensaio';
+
 /* ========= almacenamento ========= */
 const LS={get(k,d){try{const v=localStorage.getItem('bad_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
           set(k,v){try{localStorage.setItem('bad_'+k,JSON.stringify(v))}catch(e){}}};
@@ -513,9 +517,9 @@ async function rpc(fn,args){
 
 /* ========= IDIOMAS ========= */
 const T={
-gl:{volver:'‹ cagando',sub:'Noitevella 2026 · Aninovo 2027',falta:'Faltan <b>{t}</b> para 2027',feliz:'Feliz aninovo 2027!',
+gl:{br_sub_v:'Brinde de fin de ano · ás 00:00, o de Aninovo',br_total_v:'brindes de fin de ano',br_nota_v:'Ás 00:00 empeza o brinde de Aninovo',br_antes:'Antes das doce déronse {v} brindes de fin de ano',br_xente:'{x} persoas brindando',br_xente1:'1 persoa brindando',volver:'‹ cagando',sub:'Noitevella 2026 · Aninovo 2027',falta:'Faltan <b>{t}</b> para 2027',feliz:'Feliz aninovo 2027!',
  b_prop:'Propósitos',b_prop_s:'Colga o teu no mural',b_uvas_c:'As uvas',b_uvas:'Adestrador das uvas',b_uvas_s:'12 badaladas, 12 uvas',b_brinde:'Brinde',
- br_sub_p:'Ábrese ás 00:00 · faltan {t}',br_sub_a:'Chin chin con todo o mundo',
+ br_sub_p:'Ábrese ás 00:00 · faltan {t}',br_sub_a:'Brinde de Aninovo, con todo o mundo',
  p_tit:'Mural de propósitos',novos:'Novos',top:'Máis apoiados',eutamen:'eu tamén',anon:'Anónimo',novo:'+ O meu propósito',novo_tit:'O meu propósito para 2027',
  ph_prop:'Este ano vou…',ph_alc:'Alcume (opcional, se non: anónimo)',colgar:'Colgar no mural',cancelar:'Cancelar',denunciar:'⚠ Denunciar',den_ok:'Grazas, revisarase',
  baleiro:'Aínda non hai propósitos.<br>Sé a primeira persoa!',mais:'Ver máis',nprop:'{n} propósitos',publicado:'Colgado! 📌',
@@ -530,10 +534,10 @@ gl:{volver:'‹ cagando',sub:'Noitevella 2026 · Aninovo 2027',falta:'Faltan <b>
  fin_perf:'Entras en 2027 con bo pé!',fin_ok:'{n}/12 sen afogarte',fin_tarde_s:'{n}/12 uvas a tempo',fin_tarde:'Chegaches tarde a 2027',fin_afog:'Atragoácheste!',fin_afog_s:'{n}/12 antes do atragoamento',
  sobra:'sobraron {s} s',gardar:'Gardar',gardado:'Marca gardada! 🏆',outra:'Outra vez',menu:'Menú',r_dia:'Uvas de hoxe',r_sempre:'De sempre',sen_marcas:'Aínda non hai marcas',
  alc_req:'Pon un alcume',ph_alc_m:'O teu alcume',mellor:'A túa mellor marca: {m}',
- br_pechado:'O brinde ábrese ás 00:00 do 1 de xaneiro (hora peninsular)',br_total:'brindes de 2027',br_total_e:'brindes de ensaio',br_sub_e:'Ensaia o chin chin · ás 00:00, o de verdade',br_nota:'Ensaio: o contador de verdade empeza ás 00:00 do 1 de xaneiro',ensaiar:'Ensaiar as badaladas',sair:'Saír',chin:'Chin chin!',brinda:'{n} brinda',alguen:'Alguén',ph_br:'O teu nome (opcional)',son_on:'Son activado',son_off:'Son apagado'},
-es:{volver:'‹ cagando',sub:'Nochevieja 2026 · Año Nuevo 2027',falta:'Faltan <b>{t}</b> para 2027',feliz:'¡Feliz año nuevo 2027!',
+ br_pechado:'O brinde ábrese ás 00:00 do 1 de xaneiro (hora peninsular)',br_total:'brindes de Aninovo',br_total_e:'brindes de ensaio',br_sub_e:'Dende as 23:00 do 31 · mentres, ensaia',br_nota:'Ensaio: o brinde de fin de ano ábrese o 31 ás 23:00',ensaiar:'Ensaiar as badaladas',sair:'Saír',chin:'Chin chin!',brinda:'{n} brinda',alguen:'Alguén',ph_br:'Pon o teu nome e brinda',son_on:'Son activado',son_off:'Son apagado'},
+es:{br_sub_v:'Brindis de fin de año · a las 00:00, el de Año Nuevo',br_total_v:'brindis de fin de año',br_nota_v:'A las 00:00 empieza el brindis de Año Nuevo',br_antes:'Antes de las doce hubo {v} brindis de fin de año',br_xente:'{x} personas brindando',br_xente1:'1 persona brindando',volver:'‹ cagando',sub:'Nochevieja 2026 · Año Nuevo 2027',falta:'Faltan <b>{t}</b> para 2027',feliz:'¡Feliz año nuevo 2027!',
  b_prop:'Propósitos',b_prop_s:'Cuelga el tuyo en el mural',b_uvas_c:'Las uvas',b_uvas:'Entrenador de las uvas',b_uvas_s:'12 campanadas, 12 uvas',b_brinde:'Brindis',
- br_sub_p:'Se abre a las 00:00 · faltan {t}',br_sub_a:'Chin chin con todo el mundo',
+ br_sub_p:'Se abre a las 00:00 · faltan {t}',br_sub_a:'Brindis de Año Nuevo, con todo el mundo',
  p_tit:'Mural de propósitos',novos:'Nuevos',top:'Más apoyados',eutamen:'yo también',anon:'Anónimo',novo:'+ Mi propósito',novo_tit:'Mi propósito para 2027',
  ph_prop:'Este año voy a…',ph_alc:'Apodo (opcional, si no: anónimo)',colgar:'Colgar en el mural',cancelar:'Cancelar',denunciar:'⚠ Denunciar',den_ok:'Gracias, se revisará',
  baleiro:'Aún no hay propósitos.<br>¡Sé la primera persona!',mais:'Ver más',nprop:'{n} propósitos',publicado:'¡Colgado! 📌',
@@ -548,10 +552,10 @@ es:{volver:'‹ cagando',sub:'Nochevieja 2026 · Año Nuevo 2027',falta:'Faltan 
  fin_perf:'¡Entras en 2027 con buen pie!',fin_ok:'{n}/12 sin atragantarte',fin_tarde_s:'{n}/12 uvas a tiempo',fin_tarde:'Llegaste tarde a 2027',fin_afog:'¡Te atragantaste!',fin_afog_s:'{n}/12 antes del atragantamiento',
  sobra:'sobraron {s} s',gardar:'Guardar',gardado:'¡Marca guardada! 🏆',outra:'Otra vez',menu:'Menú',r_dia:'Uvas de hoy',r_sempre:'De siempre',sen_marcas:'Aún no hay marcas',
  alc_req:'Pon un apodo',ph_alc_m:'Tu apodo',mellor:'Tu mejor marca: {m}',
- br_pechado:'El brindis se abre a las 00:00 del 1 de enero (hora peninsular)',br_total:'brindis de 2027',br_total_e:'brindis de ensayo',br_sub_e:'Ensaya el chin chin · a las 00:00, el de verdad',br_nota:'Ensayo: el contador de verdad empieza a las 00:00 del 1 de enero',ensaiar:'Ensayar las campanadas',sair:'Salir',chin:'¡Chin chin!',brinda:'{n} brinda',alguen:'Alguien',ph_br:'Tu nombre (opcional)',son_on:'Sonido activado',son_off:'Sonido apagado'},
-ca:{volver:'‹ cagando',sub:'Cap d\'any 2026 · Any nou 2027',falta:'Falten <b>{t}</b> per al 2027',feliz:'Bon any nou 2027!',
+ br_pechado:'El brindis se abre a las 00:00 del 1 de enero (hora peninsular)',br_total:'brindis de Año Nuevo',br_total_e:'brindis de ensayo',br_sub_e:'Desde las 23:00 del 31 · mientras, ensaya',br_nota:'Ensayo: el brindis de fin de año se abre el 31 a las 23:00',ensaiar:'Ensayar las campanadas',sair:'Salir',chin:'¡Chin chin!',brinda:'{n} brinda',alguen:'Alguien',ph_br:'Pon tu nombre y brinda',son_on:'Sonido activado',son_off:'Sonido apagado'},
+ca:{br_sub_v:'Brindis de cap d\'any · a les 00:00, el d\'Any Nou',br_total_v:'brindis de cap d\'any',br_nota_v:'A les 00:00 comença el brindis d\'Any Nou',br_antes:'Abans de les dotze hi va haver {v} brindis de cap d\'any',br_xente:'{x} persones brindant',br_xente1:'1 persona brindant',volver:'‹ cagando',sub:'Cap d\'any 2026 · Any nou 2027',falta:'Falten <b>{t}</b> per al 2027',feliz:'Bon any nou 2027!',
  b_prop:'Propòsits',b_prop_s:'Penja el teu al mural',b_uvas_c:'El raïm',b_uvas:'Entrenador del raïm',b_uvas_s:'12 campanades, 12 grans',b_brinde:'Brindis',
- br_sub_p:'S\'obre a les 00:00 · falten {t}',br_sub_a:'Txin-txin amb tothom',
+ br_sub_p:'S\'obre a les 00:00 · falten {t}',br_sub_a:'Brindis d\'Any Nou, amb tothom',
  p_tit:'Mural de propòsits',novos:'Nous',top:'Més suport',eutamen:'jo també',anon:'Anònim',novo:'+ El meu propòsit',novo_tit:'El meu propòsit per al 2027',
  ph_prop:'Aquest any…',ph_alc:'Àlies (opcional, si no: anònim)',colgar:'Penjar al mural',cancelar:'Cancel·lar',denunciar:'⚠ Denunciar',den_ok:'Gràcies, es revisarà',
  baleiro:'Encara no hi ha propòsits.<br>Sigues la primera persona!',mais:'Veure\'n més',nprop:'{n} propòsits',publicado:'Penjat! 📌',
@@ -566,10 +570,10 @@ ca:{volver:'‹ cagando',sub:'Cap d\'any 2026 · Any nou 2027',falta:'Falten <b>
  fin_perf:'Entres al 2027 amb bon peu!',fin_ok:'{n}/12 sense ennuegar-te',fin_tarde_s:'{n}/12 grans a temps',fin_tarde:'Has arribat tard al 2027',fin_afog:'T\'has ennuegat!',fin_afog_s:'{n}/12 abans d\'ennuegar-te',
  sobra:'han sobrat {s} s',gardar:'Desar',gardado:'Marca desada! 🏆',outra:'Una altra',menu:'Menú',r_dia:'Raïm d\'avui',r_sempre:'De sempre',sen_marcas:'Encara no hi ha marques',
  alc_req:'Posa un àlies',ph_alc_m:'El teu àlies',mellor:'La teva millor marca: {m}',
- br_pechado:'El brindis s\'obre a les 00:00 de l\'1 de gener (hora peninsular)',br_total:'brindis del 2027',br_total_e:'brindis d\'assaig',br_sub_e:'Assaja el txin-txin · a les 00:00, el de debò',br_nota:'Assaig: el comptador de debò comença a les 00:00 de l\'1 de gener',ensaiar:'Assajar les campanades',sair:'Sortir',chin:'Txin-txin!',brinda:'{n} brinda',alguen:'Algú',ph_br:'El teu nom (opcional)',son_on:'So activat',son_off:'So apagat'},
-eu:{volver:'‹ cagando',sub:'Urtezahar 2026 · Urteberri 2027',falta:'2027ra arte: <b>{t}</b>',feliz:'Urte berri on 2027!',
+ br_pechado:'El brindis s\'obre a les 00:00 de l\'1 de gener (hora peninsular)',br_total:'brindis d\'Any Nou',br_total_e:'brindis d\'assaig',br_sub_e:'Des de les 23:00 del 31 · mentrestant, assaja',br_nota:'Assaig: el brindis de cap d\'any s\'obre el 31 a les 23:00',ensaiar:'Assajar les campanades',sair:'Sortir',chin:'Txin-txin!',brinda:'{n} brinda',alguen:'Algú',ph_br:'Posa el teu nom i brinda',son_on:'So activat',son_off:'So apagat'},
+eu:{br_sub_v:'Urte amaierako topa · 00:00etan, Urte Berrikoa',br_total_v:'urte amaierako topa',br_nota_v:'00:00etan Urte Berriko topa hasiko da',br_antes:'Hamabiak baino lehen urte amaierako {v} topa egin ziren',br_xente:'{x} lagun topa egiten',br_xente1:'Lagun bat topa egiten',volver:'‹ cagando',sub:'Urtezahar 2026 · Urteberri 2027',falta:'2027ra arte: <b>{t}</b>',feliz:'Urte berri on 2027!',
  b_prop:'Asmoak',b_prop_s:'Zintzilikatu zurea horman',b_uvas_c:'Mahatsak',b_uvas:'Mahatsen entrenatzailea',b_uvas_s:'12 kanpai-hots, 12 mahats-ale',b_brinde:'Topa',
- br_sub_p:'00:00etan irekiko da · {t}',br_sub_a:'Txin-txin mundu guztiarekin',
+ br_sub_p:'00:00etan irekiko da · {t}',br_sub_a:'Urte Berriko topa, denekin',
  p_tit:'Asmoen horma',novos:'Berriak',top:'Babestuenak',eutamen:'nik ere bai',anon:'Anonimoa',novo:'+ Nire asmoa',novo_tit:'Nire asmoa 2027rako',
  ph_prop:'Aurten…',ph_alc:'Ezizena (aukerakoa, bestela: anonimoa)',colgar:'Horman zintzilikatu',cancelar:'Utzi',denunciar:'⚠ Salatu',den_ok:'Eskerrik asko, berrikusiko da',
  baleiro:'Oraindik ez dago asmorik.<br>Izan zu lehena!',mais:'Gehiago ikusi',nprop:'{n} asmo',publicado:'Zintzilikatuta! 📌',
@@ -584,7 +588,7 @@ eu:{volver:'‹ cagando',sub:'Urtezahar 2026 · Urteberri 2027',falta:'2027ra ar
  fin_perf:'2027an oin onez sartzen zara!',fin_ok:'{n}/12 itotzeke',fin_tarde_s:'{n}/12 ale garaiz',fin_tarde:'Berandu iritsi zara 2027ra',fin_afog:'Ito egin zara!',fin_afog_s:'{n}/12 ito aurretik',
  sobra:'{s} s soberan',gardar:'Gorde',gardado:'Marka gordeta! 🏆',outra:'Berriro',menu:'Menua',r_dia:'Gaurko mahatsak',r_sempre:'Betikoa',sen_marcas:'Oraindik ez dago markarik',
  alc_req:'Jarri ezizen bat',ph_alc_m:'Zure ezizena',mellor:'Zure marka onena: {m}',
- br_pechado:'Topa urtarrilaren 1eko 00:00etan irekiko da (penintsulako ordua)',br_total:'2027ko topa',br_total_e:'entsegu-topa',br_sub_e:'Entseatu txin-txina · 00:00etan, benetakoa',br_nota:'Entsegua: benetako kontagailua urtarrilaren 1eko 00:00etan hasiko da',ensaiar:'Kanpai-hotsak entseatu',sair:'Irten',chin:'Txin-txin!',brinda:'{n}: topa!',alguen:'Norbait',ph_br:'Zure izena (aukerakoa)',son_on:'Soinua piztuta',son_off:'Soinua itzalita'}
+ br_pechado:'Topa urtarrilaren 1eko 00:00etan irekiko da (penintsulako ordua)',br_total:'Urte Berriko topa',br_total_e:'entsegu-topa',br_sub_e:'Abenduaren 31ko 23:00etatik · bitartean, entseatu',br_nota:'Entsegua: urte amaierako topa abenduaren 31ko 23:00etan irekiko da',ensaiar:'Kanpai-hotsak entseatu',sair:'Irten',chin:'Txin-txin!',brinda:'{n}: topa!',alguen:'Norbait',ph_br:'Jarri zure izena eta egin topa',son_on:'Soinua piztuta',son_off:'Soinua itzalita'}
 };
 const BANDEIRAS={
  gl:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M0 0 L5 0 L30 16.7 L30 20 L25 20 L0 3.3Z" fill="#0b8fd6"/></svg>',
@@ -755,6 +759,7 @@ function cfTic(ts){const c=CF.c,x=c.getContext('2d'),d=devicePixelRatio;x.clearR
   s+='<g transform="translate(100 -6)"><path d="M-9 4V-3a9 9 0 0 1 18 0v7l3 3h-24z" fill="url(#ra)"/><circle cx="0" cy="10" r="2.6" fill="#b8892e"/><path d="M-2-12h4v-4h-4z" fill="#e3bc5e"/></g>';
   $('reloxo').setAttribute('viewBox','-4 -22 208 226');$('reloxo').innerHTML=s})();
 
+let BR={ult:0,total:0,poll:null,vistos:new Set()};
 /* ========= TIC (cada segundo) ========= */
 let eraAberto=aberto();
 function tic(forzar){
@@ -767,8 +772,8 @@ function tic(forzar){
   const falta=MEDIANOITE-agora(),ab=aberto();
   $('contaatras').innerHTML=agora()>=MEDIANOITE?t('feliz'):t('falta',{t:hms(falta)});
   $('embrinde').innerHTML='<svg class="ico"><use href="#i-copas"/></svg>';
-  $('subbrinde').textContent=ab?t('br_sub_a'):t('br_sub_e');
-  $('bbrinde').classList.toggle('brilla',ab);
+  const fb=fase();$('subbrinde').textContent=t({nova:'br_sub_a',vella:'br_sub_v',ensaio:'br_sub_e'}[fb]);if(BR.poll&&BR.modo!==fb&&$('brinde').classList.contains('on'))abrirBrinde();
+  $('bbrinde').classList.toggle('brilla',fb!=='ensaio');
   $('brconta').textContent=hms(falta);
   if(ab&&!eraAberto){eraAberto=true;confeti(220);for(let i=0;i<12;i++)setTimeout(()=>campa(196,null,5,.3),i*3000);if($('brinde').classList.contains('on'))abrirBrinde()}
   if(ENSAIO)$('contaatras').innerHTML='';
@@ -1079,17 +1084,18 @@ async function cargarRank(amb){const ol=$('ranklista');ol.innerHTML='';
     '<style>@keyframes sube{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-26px);opacity:0}}.bu{animation:sube 2s linear infinite}.b2{animation-delay:.7s}.b3{animation-delay:1.3s}</style></defs>'+
     raios+'<ellipse cx="150" cy="232" rx="120" ry="8" fill="#000" opacity=".35"/>'+copa('cE',90)+copa('cD',210)+
     '<g id="faisca" opacity="0"><path d="M150 40c1.4 11 9 18.6 20 20-11 1.4-18.6 9-20 20-1.4-11-9-18.6-20-20 11-1.4 18.6-9 20-20z" fill="#fffbe6"/><circle cx="150" cy="60" r="14" fill="#fff3c9" opacity=".5"/></g>'})();
-let BR={ult:0,total:0,poll:null,vistos:new Set()};
 function abrirBrinde(){
-  const ab=aberto();$('brpechado').style.display='none';$('braberto').classList.add('on');
-  $('brlab').textContent=t(ab?'br_total':'br_total_e');$('brnota').textContent=ab?'':t('br_nota');
+  const ab=fase();$('brpechado').style.display='none';$('braberto').classList.add('on');
+  $('brlab').textContent=t({nova:'br_total',vella:'br_total_v',ensaio:'br_total_e'}[ab]);$('brnota').textContent=ab==='nova'?'':t(ab==='vella'?'br_nota_v':'br_nota');
   $('alcbr').value=alcume;
   if(BR.modo!==ab){pararBrinde();BR.modo=ab;BR.ult=0;BR.total=0;BR.vistos=new Set();$('feed').innerHTML='';$('brtotal').textContent='0'}
   if(!BR.poll){sondar(true);BR.poll=setInterval(sondar,4000)}
 }
 function pararBrinde(){if(BR.poll){clearInterval(BR.poll);BR.poll=null}}
-async function sondar(primeira){try{const r=await rpc('bad_brindes_desde',{p_id:BR.ult,p_proba:PROBA||!aberto()});
+async function sondar(primeira){try{const r=await rpc('bad_brindes_desde',{p_id:BR.ult,p_proba:PROBA});
   BR.total=Math.max(BR.total,r.total);$('brtotal').textContent=fmt(BR.total);
+  if(r.xente&&BR.modo!=='ensaio')$('brlab').textContent=t(BR.modo==='nova'?'br_total':'br_total_v')+' · '+t(r.xente===1?'br_xente1':'br_xente',{x:fmt(r.xente)});
+  if(BR.modo==='nova'&&r.vella)$('brnota').textContent=t('br_antes',{v:fmt(r.vella)});
   (r.ultimos||[]).forEach((b,i)=>{BR.ult=Math.max(BR.ult,b.id);if(BR.vistos.has(b.id))return;BR.vistos.add(b.id);
     setTimeout(()=>{engadirFeed(b.alcume,false);if(!primeira)voar()},primeira?0:i*Math.min(300,3500/(r.ultimos.length||1)))})}catch(e){}}
 function engadirFeed(n,meu){const f=$('feed');const d=document.createElement('div');d.innerHTML='<svg class="ico"><use href="#i-copa"/></svg>'+esc(t('brinda',{n:n||t('alguen')}));if(meu)d.className='meu';
@@ -1102,7 +1108,7 @@ $('chin').addEventListener('pointerdown',async e=>{e.preventDefault();ac();
   setTimeout(()=>c.classList.remove('choca'),450);
   const al=$('alcbr').value.trim();if(al!==alcume){alcume=al;LS.set('alcume',al)}
   BR.total++;$('brtotal').textContent=fmt(BR.total);voar();
-  try{const r=await rpc('bad_brindar',{p_alcume:al||null,p_dispositivo:DISP,p_proba:PROBA||!aberto()});
+  try{const r=await rpc('bad_brindar',{p_alcume:al||null,p_dispositivo:DISP,p_proba:PROBA});
     if(r.ok){BR.total=Math.max(BR.total,r.total);$('brtotal').textContent=fmt(BR.total)}}catch(err){}
 });
 
