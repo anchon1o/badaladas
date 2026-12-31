@@ -220,6 +220,13 @@ input,textarea{font:inherit;user-select:text;-webkit-user-select:text}
 .bocatxt{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;text-align:center;color:var(--ouro2);visibility:hidden}
 .bocatxt .ico{font-size:22px;animation:latexo 1s ease-in-out infinite}
 .bocatxt.on{visibility:visible}
+#bocapanel{position:relative}
+.moa{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(18,26,58,.94);z-index:5;text-align:center;color:var(--ouro2);border:1px solid var(--ouro)}
+.moa.on{display:flex}
+.moa svg{width:52px;height:52px;animation:tremer .15s infinite}
+.moa b{font-family:var(--deco);font-weight:400;font-size:19px}
+.moa small{font-size:11px;letter-spacing:.5px;text-transform:uppercase;opacity:.85}
+.moa i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--ouro2)}
 .glup{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-family:var(--deco);font-size:22px;color:var(--ouro2);pointer-events:none;animation:glup .7s ease-out forwards}
 @keyframes glup{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-30px) scale(1.2)}}
 .pebvoa{position:absolute;width:14px;height:20px;pointer-events:none;z-index:4;animation:pebvoa .6s ease-out forwards}
@@ -570,7 +577,7 @@ gl:{br_sub_v:'Brinde de fin de ano · ás 00:00, o de Aninovo',br_total_v:'brind
  pelar:'Pelar',manten:'mantén',boca:'Á boca!',mastigar:'Mastigar',tragar:'Tragar',m_boca:'Boca',m_mast:'Por mastigar',
  cuartos:'Os cuartos…',prep:'Atención…',uva:'Badalada {n}',agarda_uva:'Agarda a badalada…',pebidas_toca:'toca as pebidas',
  peq:'pequena',normal:'normal',grande:'grande',peb:'{n} pebidas',peb1:'1 pebida',sen_peb:'sen pebidas',pelada:'pelada',
- glup:'Glup!',tose:'TOSE!',tose_s:'Toca moi rápido!',salvado:'Uf! Cuspiches a uva',boca_chea:'Boca chea!',
+ moa:'Pebida na moa!',moa_s:'toca para quitala',moa_ok:'Fóra!',glup:'Glup!',tose:'TOSE!',tose_s:'Toca moi rápido!',salvado:'Uf! Cuspiches a uva',boca_chea:'Boca chea!',
  fin_perf:'Entras en 2027 con bo pé!',fin_ok:'{n}/12 sen afogarte',fin_tarde_s:'{n}/12 uvas a tempo',fin_tarde:'Chegaches tarde a 2027',fin_afog:'Atragoácheste!',fin_afog_s:'{n}/12 antes do atragoamento',
  sobra:'sobraron {s} s',gardar:'Gardar',gardado:'Marca gardada! 🏆',outra:'Outra vez',menu:'Menú',r_dia:'Uvas de hoxe',r_sempre:'De sempre',sen_marcas:'Aínda non hai marcas',
  alc_req:'Pon un alcume',ph_alc_m:'O teu alcume',mellor:'A túa mellor marca: {m}',
@@ -588,7 +595,7 @@ es:{br_sub_v:'Brindis de fin de año · a las 00:00, el de Año Nuevo',br_total_
  pelar:'Pelar',manten:'mantén',boca:'¡A la boca!',mastigar:'Masticar',tragar:'Tragar',m_boca:'Boca',m_mast:'Por masticar',
  cuartos:'Los cuartos…',prep:'Atención…',uva:'Campanada {n}',agarda_uva:'Espera la campanada…',pebidas_toca:'toca las pepitas',
  peq:'pequeña',normal:'normal',grande:'grande',peb:'{n} pepitas',peb1:'1 pepita',sen_peb:'sin pepitas',pelada:'pelada',
- glup:'¡Glup!',tose:'¡TOSE!',tose_s:'¡Toca muy rápido!',salvado:'¡Uf! Escupiste la uva',boca_chea:'¡Boca llena!',
+ moa:'¡Pepita en la muela!',moa_s:'toca para quitarla',moa_ok:'¡Fuera!',glup:'¡Glup!',tose:'¡TOSE!',tose_s:'¡Toca muy rápido!',salvado:'¡Uf! Escupiste la uva',boca_chea:'¡Boca llena!',
  fin_perf:'¡Entras en 2027 con buen pie!',fin_ok:'{n}/12 sin atragantarte',fin_tarde_s:'{n}/12 uvas a tiempo',fin_tarde:'Llegaste tarde a 2027',fin_afog:'¡Te atragantaste!',fin_afog_s:'{n}/12 antes del atragantamiento',
  sobra:'sobraron {s} s',gardar:'Guardar',gardado:'¡Marca guardada! 🏆',outra:'Otra vez',menu:'Menú',r_dia:'Uvas de hoy',r_sempre:'De siempre',sen_marcas:'Aún no hay marcas',
  alc_req:'Pon un apodo',ph_alc_m:'Tu apodo',mellor:'Tu mejor marca: {m}',
@@ -606,7 +613,7 @@ ca:{br_sub_v:'Brindis de cap d\'any · a les 00:00, el d\'Any Nou',br_total_v:'b
  pelar:'Pelar',manten:'mantén',boca:'A la boca!',mastigar:'Mastegar',tragar:'Empassar',m_boca:'Boca',m_mast:'Per mastegar',
  cuartos:'Els quarts…',prep:'Atenció…',uva:'Campanada {n}',agarda_uva:'Espera la campanada…',pebidas_toca:'toca els pinyols',
  peq:'petit',normal:'normal',grande:'gros',peb:'{n} pinyols',peb1:'1 pinyol',sen_peb:'sense pinyols',pelada:'pelat',
- glup:'Glup!',tose:'TUS!',tose_s:'Toca molt ràpid!',salvado:'Uf! Has escopit el gra',boca_chea:'Boca plena!',
+ moa:'Pinyol al queixal!',moa_s:'toca per treure\'l',moa_ok:'Fora!',glup:'Glup!',tose:'TUS!',tose_s:'Toca molt ràpid!',salvado:'Uf! Has escopit el gra',boca_chea:'Boca plena!',
  fin_perf:'Entres al 2027 amb bon peu!',fin_ok:'{n}/12 sense ennuegar-te',fin_tarde_s:'{n}/12 grans a temps',fin_tarde:'Has arribat tard al 2027',fin_afog:'T\'has ennuegat!',fin_afog_s:'{n}/12 abans d\'ennuegar-te',
  sobra:'han sobrat {s} s',gardar:'Desar',gardado:'Marca desada! 🏆',outra:'Una altra',menu:'Menú',r_dia:'Raïm d\'avui',r_sempre:'De sempre',sen_marcas:'Encara no hi ha marques',
  alc_req:'Posa un àlies',ph_alc_m:'El teu àlies',mellor:'La teva millor marca: {m}',
@@ -624,7 +631,7 @@ eu:{br_sub_v:'Urte amaierako topa · 00:00etan, Urte Berrikoa',br_total_v:'urte 
  pelar:'Zuritu',manten:'eutsi',boca:'Ahora!',mastigar:'Murtxikatu',tragar:'Irentsi',m_boca:'Ahoa',m_mast:'Murtxikatzeko',
  cuartos:'Laurdenak…',prep:'Adi…',uva:'{n}. kanpai-hotsa',agarda_uva:'Itxaron kanpai-hotsari…',pebidas_toca:'ukitu haziak',
  peq:'txikia',normal:'normala',grande:'handia',peb:'{n} hazi',peb1:'hazi 1',sen_peb:'hazirik gabe',pelada:'zurituta',
- glup:'Glup!',tose:'EZTUL!',tose_s:'Ukitu oso azkar!',salvado:'Uf! Alea bota duzu',boca_chea:'Ahoa beteta!',
+ moa:'Hazia haginean!',moa_s:'ukitu kentzeko',moa_ok:'Kanpora!',glup:'Glup!',tose:'EZTUL!',tose_s:'Ukitu oso azkar!',salvado:'Uf! Alea bota duzu',boca_chea:'Ahoa beteta!',
  fin_perf:'2027an oin onez sartzen zara!',fin_ok:'{n}/12 itotzeke',fin_tarde_s:'{n}/12 ale garaiz',fin_tarde:'Berandu iritsi zara 2027ra',fin_afog:'Ito egin zara!',fin_afog_s:'{n}/12 ito aurretik',
  sobra:'{s} s soberan',gardar:'Gorde',gardado:'Marka gordeta! 🏆',outra:'Berriro',menu:'Menua',r_dia:'Gaurko mahatsak',r_sempre:'Betikoa',sen_marcas:'Oraindik ez dago markarik',
  alc_req:'Jarri ezizen bat',ph_alc_m:'Zure ezizena',mellor:'Zure marka onena: {m}',
@@ -881,6 +888,8 @@ function xerarUvas(rnd){return Array.from({length:12},()=>{const r=rnd(),s=r<.25
   return{s,n,seeds:pos,negra:rnd()<.5,pelada:false}})}
 const RAIO={1:44,2:57,3:70};
 const MAST_BASE={1:3,2:5,3:7};
+const FINAL_MS=6000; // marxe despois da 12ª badalada
+const MAST_PEL=3,MAST_PEB=2; // pel e cada pebida fan mastigar máis
 let G=null,rafU=0,XG=null;
 function abrirUvas(){mostrarSub('intro');mostrarMellor();if(!$('cacho').innerHTML)$('cacho').innerHTML=cachoSVG()}
 function mostrarMellor(){const m=LS.get('mellor_'+hoxe(),null);$('marcaprev').textContent=m?t('mellor',{m:m.uvas+'/12'+(m.uvas==12&&!m.afogado?' · +'+(m.sobra/1000).toFixed(1)+' s':'')}):''}
@@ -897,13 +906,13 @@ function comezarUvas(modo){
   const rnd=modo==='dia'?mulberry(semente('badaladas-'+dia)):Math.random;
   const now=performance.now(),lead=150;
   G={modo,dia,uvas:xerarUvas(rnd),t0:now+lead+10600,shown:0,fila:[],boca:{carga:0,tot:0,rest:0,n:0,peb:0,idx:[]},comidas:0,perdidas:0,over:false,tose:null,res:[],fim:0,lastBell:-1};
-  G.deadline=G.t0+36000;
+  G.deadline=G.t0+33000+FINAL_MS;
   // son: cuartos (4 dobres) e logo 12 badaladas cada 3 s
   if(XG)try{XG.disconnect()}catch(_){}
   if(AC){XG=AC.createGain();XG.connect(MASTER);DEST=XG;const a=AC.currentTime+lead/1000;[0,2.5,5,7.5].forEach(o=>{campa(659,a+o,2.6,.16);campa(523,a+o+.7,2.8,.16)});
     for(let i=0;i<12;i++)campa(196,a+10.6+i*3,5.5,.34);DEST=null}
   $('campas').innerHTML=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'].map(n=>'<span>'+n+'</span>').join('');
-  mostrarSub('xogo');$('tose').classList.remove('on');G.axuda=!LS.get('axuda',false);
+  mostrarSub('xogo');$('tose').classList.remove('on');G.axuda=!LS.get('axuda',false);G.moa=null;if($('moa'))$('moa').classList.remove('on');
   pintarXogo();rafU=requestAnimationFrame(loopU);
 }
 function actual(){return G.fila.length?G.uvas[G.fila[0]]:null}
@@ -915,7 +924,7 @@ function loopU(){if(!G||G.over)return;const now=performance.now();
   // fase / tempo
   let fase;if(now<G.t0-2600)fase=t('cuartos');else if(now<G.t0)fase=t('prep');else fase=t('uva',{n:Math.min(12,G.shown)});
   $('fase').textContent=fase;
-  const prog=now<G.t0?0:Math.min(1,(now-G.t0)/36000);$('tempobar').style.width=(prog*100)+'%';
+  const prog=now<G.t0?0:Math.min(1,(now-G.t0)/(33000+FINAL_MS));$('tempobar').style.width=(prog*100)+'%';
   rafU=requestAnimationFrame(loopU)}
 function pintarXogo(novaBadalada){
   const u=actual();
@@ -990,7 +999,7 @@ function aBoca(){const u=actual();if(!u)return;
   const fr=$('cara').getBoundingClientRect(),pr=$('prato').getBoundingClientRect();
   const dy=(fr.top+fr.height/2)-(pr.top+pr.height/2),dx=(fr.left+fr.width/2)-(pr.left+pr.width/2);
   CAP.classList.remove('volve');CAP.classList.add('voa');CAP.style.transform='translate('+dx+'px,'+dy+'px) scale(.2)';
-  const idx=G.fila.shift();const b=G.boca;let m=MAST_BASE[u.s]+(u.pelada?0:2)+u.n;if(b.n)m=Math.max(2,Math.round(m*.65));
+  const idx=G.fila.shift();const b=G.boca;let m=MAST_BASE[u.s]+(u.pelada?0:MAST_PEL)+u.n*MAST_PEB;if(b.n)m=Math.max(2,Math.round(m*.65));
   b.carga+=u.s;b.tot+=m;b.rest+=m;b.n++;b.peb+=u.n;b.idx.push(idx);
   if(G.axuda){G.axuda=false;LS.set('axuda',true)}
   setTimeout(()=>{CAP.classList.remove('voa');CAP.style.transform='';CAP.dataset.k='';sCrunch();
@@ -1006,10 +1015,18 @@ function soltar(e){if(!D)return;const dy=e.clientY-D.y,dur=performance.now()-D.t
   if((m==='baixa'&&dy>55)||(!m&&dur<400))aBoca();
   else if(CAP.style.transform){CAP.classList.add('volve');CAP.style.transform='';setTimeout(()=>CAP.classList.remove('volve'),220)}}
 CAP.addEventListener('pointerup',soltar);CAP.addEventListener('pointercancel',soltar);
-$('bocapanel').addEventListener('pointerdown',e=>{e.preventDefault();if(!enXogo()||!G.boca.n)return;const b=G.boca;
+(function(){const m=document.createElement('div');m.id='moa';m.className='moa';
+  m.innerHTML='<svg viewBox="0 0 60 60"><path d="M14 10c6-4 12 2 16 2s10-6 16-2c6 5 4 18 0 26-2 5-2 16-6 16s-4-12-10-12-6 12-10 12-4-11-6-16c-4-8-6-21 0-26z" fill="#fffaf0" stroke="#1d1838" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 18c4 3 5 10 0 15-5-5-4-12 0-15z" fill="#7a461c" stroke="#2c170a" stroke-width="1.5"/></svg><b data-t="moa"></b><small data-t="moa_s"></small><i id="moabar"></i>';
+  $('bocapanel').appendChild(m)})();
+$('bocapanel').addEventListener('pointerdown',e=>{e.preventDefault();if(!enXogo())return;const b=G.boca;
+  if(G.moa){G.moa.taps++;sPtu();if(navigator.vibrate)navigator.vibrate(12);$('moabar').style.width=(G.moa.taps/G.moa.need*100)+'%';
+    if(G.moa.taps>=G.moa.need){G.moa=null;$('moa').classList.remove('on');toast(t('moa_ok'));pintarXogo()}return}
+  if(!b.n)return;
   b.rest=Math.max(0,b.rest-1);mastFrame++;sCrunch();if(navigator.vibrate)navigator.vibrate(8);
+  // ao trabar unha pebida: ás veces trágase, ás veces queda nunha moa
+  if(b.peb>0&&Math.random()<.11){b.peb--;if(Math.random()<.5){G.moa={taps:0,need:5};$('moabar').style.width='0';$('moa').classList.add('on');sTose();if(navigator.vibrate)navigator.vibrate([40,30,40]);pintarXogo();return}}
   if(b.rest===0)tragar();else pintarXogo()});
-function tragar(){const b=G.boca;const risco=Math.min(.9,b.peb*.17+(b.carga>=5?.08:0));
+function tragar(){const b=G.boca;const risco=b.carga>=5?.12:0; // as pebidas que quedan trágansen; o perigo é a boca chea
   if(Math.random()<risco){empezarTose();return}
   sGlup();b.idx.forEach(i=>G.res[i]='ok');G.comidas+=b.n;
   const gl=document.createElement('div');gl.className='glup';gl.textContent=t('glup');$('bocapanel').style.position='relative';$('bocapanel').appendChild(gl);setTimeout(()=>gl.remove(),750);
